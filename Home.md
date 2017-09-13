@@ -7,7 +7,7 @@ use the AM5728 branch to pull in the changes to build on the AM5728. Ideally the
 
 ## Summary of the situation on the AM5728
 
-The current EGL/GLES implementation on the AM5728 has issues with spec compliance and has not been updated for multiple PDK releases (at lease since before the 02.00.00 era PDK) All release contain the 1.14@3699939 build includes at minimum the following user mode libraries (and symlinks):
+The current EGL/GLES linux implementation on the AM5728 has issues with spec compliance and has not been updated for multiple PDK releases (at least since before the 02.00.00 era PDK) All releases contained the 1.14@3699939 build including (at minimum) the following user mode libraries (and symlinks):
 
 * -rwxr-xr-x 1 root root 6580 Aug 21 12:26 libEGL.so.1.14.3699939 
 * -rwxr-xr-x 1 root root 425456 Aug 21 12:26 libGLES_CM.so.1.14.3699939 
@@ -25,6 +25,10 @@ The current EGL/GLES implementation on the AM5728 has issues with spec complianc
 * -rw-r--r-- 1 root root 221012 Jul 8 2016 libsrv_um.so.1.14.3699939 
 * -rw-r--r-- 1 root root 974632 Jul 8 2016 libusc.so.1.14.3699939
 
-There are multiple issues (bugs) with this implementation best seen in the patches for weston (e.g. multiple "card"'s found in the dev tree, and a supposedly "optional" EGL_NATIVE_VISUAL_ID, returned by eglGetConfigAttrib. This makes porting any library dealing with EGL a debugging and patching headache (i.e. Weston, Qt, Elementary, etc). The current Arago build does not build these from sources (I assume it's closed source) but just pulls the existing files into the tree and sets up symlinks. There are plenty of references to even older versions on Gitorious (git.ti.com/.../master) but everything is quite old now (circa 2015) but I assume they to just link to older pre-built libraries. 
+There are multiple issues (bugs) with this implementation best seen in the patches for weston (e.g. multiple "card"'s found in the dev tree, and a supposedly "optional" EGL_NATIVE_VISUAL_ID, returned by eglGetConfigAttrib. This makes porting any library dealing with EGL a debugging and patching headache (i.e. Weston, Qt, Elementary, etc).
+
+The current Arago build for the AM5728 does not build these from sources (I assume it's closed source) but just pulls the existing files into the tree and sets up symlinks. There are references to even older versions on Gitorious (git.ti.com/.../master) but everything is quite old now (circa 2015) but I they too just link to older pre-built libraries. 
 
 It appears that Imagination Technologies has open sourced their SDK (but again not the actual libraries) - even there the libraries are prebuilt. They do however look newer than the ones we have in the PDK. see: https://github.com/powervr-graphics. 
+
+The building and testing of deqp for this system is intended to aid in resolving these issues and provide a sanity check for this working downstream from the libraries.
