@@ -3,6 +3,8 @@
 This is a hacked up version of the deqp suit that is at least run-able on the TI AM5728 Processor. This processor has a Imagination Technology SGX 544MP GPU and currently has a buggy EGL/OpenGLESv2 stack. 
 The purpose of this work is to help identify and hopefully resolve the issues with the graphics libraries.
 
+use the AM5728 branch to pull in the changes to build on the AM5728.
+
 The current EGL/GLES implementation library has bugs and has not been updated for multiple PDK releases (at lease since before the 02.00.00 era PDK) All release contain the 1.14@3699939 build includes the following user mode libraries (and symlinks):
 
 -rwxr-xr-x 1 root root 6580 Aug 21 12:26 libEGL.so.1.14.3699939 
